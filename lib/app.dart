@@ -1,29 +1,25 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
-import 'pages/home_page.dart';
+import 'features/onboarding/welcome_page.dart';
+import 'theme/sigo_theme.dart';
 
 class SigoApp extends StatelessWidget {
   const SigoApp({super.key});
 
-  static const _seedColor = Color(0xFF3D5AFE);
-
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Sigo',
+    return const CupertinoApp(
+      title: 'sigo.',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: _seedColor),
-        platform: TargetPlatform.iOS,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: _seedColor,
-          brightness: Brightness.dark,
+      theme: CupertinoThemeData(
+        brightness: Brightness.light,
+        primaryColor: SigoColors.forest,
+        scaffoldBackgroundColor: SigoColors.canvas,
+        textTheme: CupertinoTextThemeData(
+          textStyle: SigoText.body,
         ),
-        platform: TargetPlatform.iOS,
       ),
-      home: const HomePage(),
+      home: WelcomePage(),
     );
   }
 }
