@@ -1,9 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../../navigation/sigo_navigator.dart';
 import '../../theme/sigo_theme.dart';
 import '../../widgets/sigo_button.dart';
 import '../../widgets/sigo_check_icon.dart';
-import 'interview_page.dart';
 
 class WelcomePage extends StatefulWidget {
   const WelcomePage({super.key});
@@ -16,11 +16,7 @@ class _WelcomePageState extends State<WelcomePage> {
   int _selectedIndex = 0;
 
   void _continue() {
-    Navigator.of(context).push(
-      CupertinoPageRoute<void>(
-        builder: (_) => const InterviewPage(),
-      ),
-    );
+    SigoNavigator.openRole(context, SigoCopy.roles[_selectedIndex].kind);
   }
 
   @override
@@ -75,10 +71,7 @@ class _Brand extends StatelessWidget {
 }
 
 class _Roles extends StatelessWidget {
-  const _Roles({
-    required this.selectedIndex,
-    required this.onSelected,
-  });
+  const _Roles({required this.selectedIndex, required this.onSelected});
 
   final int selectedIndex;
   final ValueChanged<int> onSelected;

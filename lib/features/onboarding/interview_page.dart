@@ -1,14 +1,26 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../../navigation/sigo_navigator.dart';
 import '../../theme/sigo_theme.dart';
 import '../../widgets/sigo_button.dart';
 import '../../widgets/sigo_check_icon.dart';
 import '../../widgets/sigo_chip.dart';
 import '../../widgets/sigo_notice.dart';
 import '../../widgets/sigo_text_field.dart';
+import 'interview_result.dart';
 
 class InterviewPage extends StatefulWidget {
-  const InterviewPage({super.key});
+  const InterviewPage({
+    super.key,
+    this.initial = const InterviewResult(),
+    this.onContinue,
+  });
+
+  final InterviewResult initial;
+
+  /// Overrides the onboarding flow (02 → 03) when retaking the interview
+  /// from 07 · Mi perfil.
+  final ValueChanged<InterviewResult>? onContinue;
 
   @override
   State<InterviewPage> createState() => _InterviewPageState();
@@ -16,14 +28,14 @@ class InterviewPage extends StatefulWidget {
 
 class _InterviewPageState extends State<InterviewPage> {
   late final TextEditingController _nameController;
-  String _objective = SigoCopy.objectives.first;
-  String _style = 'Motivador';
-  String _frequency = 'Moderado';
+  late String _objective = widget.initial.objective;
+  late String _style = widget.initial.style;
+  late String _frequency = widget.initial.frequency;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: SigoCopy.sampleNameValue);
+    _nameController = TextEditingController(text: widget.initial.name);
   }
 
   @override
@@ -33,7 +45,19 @@ class _InterviewPageState extends State<InterviewPage> {
   }
 
   void _continueInterview() {
-    // Placeholder until GO chat / Inicio is built.
+    final name = _nameController.text.trim();
+    final result = InterviewResult(
+      name: name.isEmpty ? SigoCopy.sampleNameValue : name,
+      objective: _objective,
+      style: _style,
+      frequency: _frequency,
+    );
+    final onContinue = widget.onContinue;
+    if (onContinue != null) {
+      onContinue(result);
+    } else {
+      SigoNavigator.enterCliente(context, result);
+    }
   }
 
   @override
@@ -134,10 +158,7 @@ class _LargeTitleHeader extends StatelessWidget {
 }
 
 class _ObjectiveGroup extends StatelessWidget {
-  const _ObjectiveGroup({
-    required this.selected,
-    required this.onSelected,
-  });
+  const _ObjectiveGroup({required this.selected, required this.onSelected});
 
   final String selected;
   final ValueChanged<String> onSelected;
@@ -206,9 +227,7 @@ class _ObjectiveRow extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Text(label, style: SigoText.body),
-                  ),
+                  Expanded(child: Text(label, style: SigoText.body)),
                   if (selected)
                     const SigoCheckIcon(color: SigoColors.textPrimary),
                 ],
